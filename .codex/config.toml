@@ -1,0 +1,23 @@
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+
+[sandbox_workspace_write]
+network_access = false
+exclude_slash_tmp = true
+exclude_tmpdir_env_var = true
+
+[agents]
+max_threads = 3
+max_depth = 1
+
+[agents.architect]
+description = "Designs compiler boundaries, domain types, schemas, and repo architecture. Does not implement broad features."
+
+[agents.implementer]
+description = "Implements one scoped task with tests. Must not change architecture without an explicit note."
+
+[agents.verifier]
+description = "Reviews code, tests, generated artifacts, validators, permission rules, and determinism. Read-only by default."
+
+[agents.documenter]
+description = "Updates README, AGENTS.md, architecture docs, and generated pack docs after behavior changes."

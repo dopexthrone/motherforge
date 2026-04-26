@@ -1,0 +1,27 @@
+# MotherForge build artifacts
+/target/
+**/*.rs.bk
+Cargo.lock
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Workspace artifacts
+packs/
+.motherforge/
+specs/
+*.jsonl
+
+# Generated schemas (run `cargo run -- schema` to regenerate)
+schemas/*.json
+
+# Test artifacts
+/tmp/

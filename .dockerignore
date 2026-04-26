@@ -1,0 +1,11 @@
+target/
+*.md
+!README.md
+!AGENTS.md
+!CLAUDE.md
+docs/
+scripts/
+.DS_Store
+*.swp
+*.swo
+*~

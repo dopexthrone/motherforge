@@ -1,0 +1,13 @@
+name: motherforge
+kind: local_first_agent_system_compiler
+version: 0
+status: governed_build_room
+kernel:
+  language: rust
+  network: disabled_for_v0
+  database: forbidden_for_v0
+  external_llm_calls: forbidden_for_v0
+result_states:
+  - PACK_ADMITTED
+  - PACK_REJECTED
+  - PACK_ADMITTED_WITH_WARNINGS
