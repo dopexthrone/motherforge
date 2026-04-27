@@ -14,6 +14,7 @@ Add the GitHub governance layer that lets humans and AI agents collaborate witho
 - CONTRIBUTING.md
 - Cargo.toml
 - docs/github-agent-calibration.md
+- src/validators/security.rs
 - reports/tasks/github-agent-calibration.md
 
 ## Changed Files
@@ -27,6 +28,7 @@ Add the GitHub governance layer that lets humans and AI agents collaborate witho
 - CONTRIBUTING.md: documents branch, worktree, admission, dependency, and PR rules.
 - Cargo.toml: aligns repository metadata to the canonical GitHub remote.
 - docs/github-agent-calibration.md: explains how GitHub supports, but does not replace, MotherForge admission.
+- src/validators/security.rs: collapses a local-only marker match guard so the remote Rust toolchain's clippy gate admits the validator code.
 - reports/tasks/github-agent-calibration.md: records admission evidence for this branch.
 
 ## Testbench

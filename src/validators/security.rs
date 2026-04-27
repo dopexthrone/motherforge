@@ -457,10 +457,8 @@ fn find_local_only_markers(value: &serde_yaml::Value) -> Vec<String> {
 
 fn visit_value(value: &serde_yaml::Value, path: &str, paths: &mut Vec<String>) {
     match value {
-        serde_yaml::Value::String(text) => {
-            if contains_local_only_marker(text) {
-                paths.push(path.to_string());
-            }
+        serde_yaml::Value::String(text) if contains_local_only_marker(text) => {
+            paths.push(path.to_string());
         }
         serde_yaml::Value::Sequence(items) => {
             for (index, item) in items.iter().enumerate() {
