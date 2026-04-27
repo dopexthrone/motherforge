@@ -1,10 +1,12 @@
 pub mod audit_cmd;
 pub mod compile;
 pub mod emit;
+pub mod graph;
 pub mod init;
 pub mod inspect;
 pub mod new_pack;
 pub mod next_action;
+pub mod proposal;
 pub mod schema;
 pub mod self_pack;
 pub mod validate;

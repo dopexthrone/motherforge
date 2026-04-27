@@ -92,6 +92,27 @@ impl Validator for StructuralValidator {
             });
         }
 
+        if ir.semantic_intents.is_empty() {
+            findings.push(ValidationFinding {
+                path: "system.semantic_intents".into(),
+                problem: "No semantic intent defined".into(),
+                severity: Severity::Error,
+                remediation:
+                    "Add intent.yaml with semantic_intents, excavated_meanings, and action_graphs"
+                        .into(),
+            });
+        }
+
+        if ir.action_graphs.is_empty() {
+            findings.push(ValidationFinding {
+                path: "system.action_graphs".into(),
+                problem: "No action graph defined".into(),
+                severity: Severity::Error,
+                remediation:
+                    "Add an action graph that routes excavated meaning into validated work".into(),
+            });
+        }
+
         findings
     }
 }

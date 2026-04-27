@@ -1,5 +1,5 @@
 use crate::audit::create_event;
-use crate::domain::{NextAction, NextActionReport, ValidationStatus};
+use crate::domain::{NextAction, NextActionReport, ProposalStatus, ValidationStatus};
 use crate::storage::Storage;
 use crate::validators;
 use anyhow::Result;
@@ -112,6 +112,16 @@ pub fn run(pack_name: &str, storage: impl Storage) -> Result<()> {
             },
             "Stop if self-pack output cannot be validated or if the next slice expands beyond local-first compiler scope.".to_string(),
         )
+    } else if let Some((approval_required, next_action, stop_condition, proposal_evidence)) =
+        structure_proposal_next_action(pack_name, &ir)
+    {
+        evidence.extend(proposal_evidence);
+        (
+            validation_state_label(&validation.overall_status),
+            approval_required,
+            next_action,
+            stop_condition,
+        )
     } else {
         (
             validation_state_label(&validation.overall_status),
@@ -192,4 +202,101 @@ fn validation_state_label(status: &ValidationStatus) -> String {
         ValidationStatus::Rejected => "PACK_REJECTED".to_string(),
         ValidationStatus::Pending => "PACK_PENDING".to_string(),
     }
+}
+
+fn structure_proposal_next_action(
+    pack_name: &str,
+    ir: &crate::ir::AgentSystemIR,
+) -> Option<(bool, NextAction, String, Vec<String>)> {
+    let mut proposals = ir.structure_proposals.clone();
+    proposals.sort_by(|a, b| a.name.cmp(&b.name));
+
+    for proposal in proposals
+        .iter()
+        .filter(|proposal| proposal.status == ProposalStatus::Accepted)
+    {
+        let has_decision = ir.promotion_decisions.iter().any(|decision| {
+            decision.proposal_ref == proposal.name || decision.proposal_ref == proposal.edge_ref
+        });
+        if !has_decision {
+            return Some((
+                proposal.approval_required,
+                NextAction {
+                    id: format!("decide-structure-proposal-{}", proposal.name),
+                    title: format!("Record decision for structure proposal '{}'", proposal.name),
+                    command: format!("edit specs/{pack_name}/proposals.yaml"),
+                    rationale: "Accepted structure must have an explicit promotion decision before it can be promoted or used as system truth.".to_string(),
+                    expected_evidence: vec![
+                        format!("specs/{pack_name}/proposals.yaml"),
+                        format!("promotion decision for {}", proposal.name),
+                    ],
+                },
+                "Stop if the decision would change AXIOMS, grant high-risk authority, or bypass validation.".to_string(),
+                vec![
+                    format!("structure_proposal={}", proposal.name),
+                    "missing_promotion_decision=true".to_string(),
+                ],
+            ));
+        }
+
+        let has_promotion = ir.promotion_events.iter().any(|event| {
+            event.proposal_ref == proposal.name || event.proposal_ref == proposal.edge_ref
+        });
+        if !has_promotion {
+            return Some((
+                proposal.approval_required,
+                NextAction {
+                    id: format!("promote-structure-proposal-{}", proposal.name),
+                    title: format!("Promote accepted structure proposal '{}'", proposal.name),
+                    command: format!("edit specs/{pack_name}/proposals.yaml"),
+                    rationale: "Accepted is not promoted. The proposal must become a real artifact with validation and audit evidence before it can guide future work.".to_string(),
+                    expected_evidence: vec![
+                        proposal.promotion_target.clone(),
+                        proposal.validation_gate.clone(),
+                        format!("promotion event for {}", proposal.name),
+                        format!("packs/{pack_name}/validation-report.yaml"),
+                    ],
+                },
+                "Stop if promotion evidence is missing, validation fails, or the promoted artifact expands beyond local-first compiler scope.".to_string(),
+                vec![
+                    format!("structure_proposal={}", proposal.name),
+                    format!("promotion_target={}", proposal.promotion_target),
+                    "missing_promotion_event=true".to_string(),
+                ],
+            ));
+        }
+    }
+
+    let mut edges = ir.structural_edges.clone();
+    edges.sort_by(|a, b| a.name.cmp(&b.name));
+    for edge in edges
+        .iter()
+        .filter(|edge| edge.status == ProposalStatus::Proposed)
+    {
+        let has_proposal = ir.structure_proposals.iter().any(|proposal| {
+            proposal.edge_ref == edge.name || proposal.edge_ref == edge.id.to_string()
+        });
+        if !has_proposal {
+            return Some((
+                false,
+                NextAction {
+                    id: format!("propose-structural-edge-{}", edge.name),
+                    title: format!("Create proposal for structural edge '{}'", edge.name),
+                    command: format!("edit specs/{pack_name}/proposals.yaml"),
+                    rationale: "Surfaced structural edges should either become explicit proposals or remain only evidence; they must not silently become law.".to_string(),
+                    expected_evidence: vec![
+                        format!("specs/{pack_name}/proposals.yaml"),
+                        format!("structure proposal for {}", edge.name),
+                    ],
+                },
+                "Stop if the edge source is untrusted, lacks evidence, or would require a new AXIOMS delta.".to_string(),
+                vec![
+                    format!("structural_edge={}", edge.name),
+                    "missing_structure_proposal=true".to_string(),
+                ],
+            ));
+        }
+    }
+
+    None
 }

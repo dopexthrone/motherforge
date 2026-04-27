@@ -38,6 +38,10 @@ Every implementation branch should keep a local task manifest at:
 .codex/tasks/<branch-slug>.md
 ```
 
+This path is Codex operator state, not MotherForge product state. It is ignored
+by git. Durable branch policy belongs in this document, task reports, tests, or
+admission records.
+
 The manifest records:
 
 - branch

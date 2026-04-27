@@ -19,6 +19,13 @@ pub struct AgentSystemIR {
     pub authority_policies: Vec<AgentEconomicAuthorityPolicy>,
     pub testbenches: Vec<Testbench>,
     pub memory_units: Vec<MemoryUnit>,
+    pub semantic_intents: Vec<SemanticIntent>,
+    pub excavated_meanings: Vec<ExcavatedMeaning>,
+    pub action_graphs: Vec<ActionGraph>,
+    pub structural_edges: Vec<StructuralEdge>,
+    pub structure_proposals: Vec<StructureProposal>,
+    pub promotion_decisions: Vec<PromotionDecision>,
+    pub promotion_events: Vec<PromotionEvent>,
     pub raw: Option<serde_yaml::Value>,
 }
 
@@ -36,6 +43,13 @@ impl AgentSystemIR {
             authority_policies: Vec::new(),
             testbenches: Vec::new(),
             memory_units: Vec::new(),
+            semantic_intents: Vec::new(),
+            excavated_meanings: Vec::new(),
+            action_graphs: Vec::new(),
+            structural_edges: Vec::new(),
+            structure_proposals: Vec::new(),
+            promotion_decisions: Vec::new(),
+            promotion_events: Vec::new(),
             raw: None,
         }
     }

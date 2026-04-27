@@ -146,3 +146,95 @@ fn test_next_action_after_primary_emits_runs_self_pack_then_closure() {
         .expect("next action report should be written");
     assert!(report.contains("id: close-kernel-preservation"));
 }
+
+#[test]
+fn test_next_action_after_self_pack_promotes_unresolved_structure_proposal() {
+    let tmp = TempDir::new().unwrap();
+    let ws = setup_workspace(&tmp);
+
+    let mut cmd = Command::cargo_bin("motherforge").unwrap();
+    cmd.arg("new-pack").arg("proposal-pack").current_dir(&ws);
+    cmd.assert().success();
+
+    fs::write(
+        ws.join("specs/proposal-pack/proposals.yaml"),
+        r#"structural_edges:
+  - name: "missing-cli-edge"
+    source_ref: "docs/structure-proposal-engine.md"
+    source_role: "evidence"
+    trust_level: "internal"
+    edge_type: "workflow"
+    observed_pattern: "Accepted proposal has no promoted artifact yet."
+    proposed_structure: "Promote accepted structure into a validated artifact."
+    affected_system: "motherforge"
+    risk_level: "low"
+    value: "keeps self-improvement from staying as chat residue"
+    evidence:
+      - "docs/structure-proposal-engine.md"
+    status: "proposed"
+structure_proposals:
+  - name: "edge-cli-workflow"
+    edge_ref: "missing-cli-edge"
+    proposal: "Add CLI workflow later for structure proposal decisions."
+    rationale: "Operators need a stable way to promote accepted structure."
+    status: "accepted"
+    promotion_target: "cli_command"
+    validation_gate: "next-action report names unresolved accepted structure"
+    required_evidence:
+      - "next-action-report.yaml"
+    approval_required: false
+    denial_reason: null
+    recompile_required: true
+promotion_decisions:
+  - name: "accept-edge-cli-workflow"
+    proposal_ref: "edge-cli-workflow"
+    status: "accepted"
+    decided_by: "test"
+    reason: "Accepted for next-action sequencing coverage."
+    audit_required: true
+    evidence:
+      - "test fixture"
+promotion_events: []
+"#,
+    )
+    .unwrap();
+
+    let mut cmd = Command::cargo_bin("motherforge").unwrap();
+    cmd.arg("validate").arg("proposal-pack").current_dir(&ws);
+    cmd.assert().success();
+
+    let mut cmd = Command::cargo_bin("motherforge").unwrap();
+    cmd.arg("emit")
+        .arg("codex")
+        .arg("proposal-pack")
+        .current_dir(&ws);
+    cmd.assert().success();
+
+    let mut cmd = Command::cargo_bin("motherforge").unwrap();
+    cmd.arg("emit")
+        .arg("claude")
+        .arg("proposal-pack")
+        .current_dir(&ws);
+    cmd.assert().success();
+
+    let mut cmd = Command::cargo_bin("motherforge").unwrap();
+    cmd.arg("self-pack").current_dir(&ws);
+    cmd.assert().success();
+
+    let mut cmd = Command::cargo_bin("motherforge").unwrap();
+    cmd.arg("next-action").arg("proposal-pack").current_dir(&ws);
+    cmd.assert()
+        .success()
+        .stdout(predicate::str::contains(
+            "Next Action: Promote accepted structure proposal 'edge-cli-workflow'",
+        ))
+        .stdout(predicate::str::contains(
+            "Command: edit specs/proposal-pack/proposals.yaml",
+        ));
+
+    let report = fs::read_to_string(ws.join("packs/proposal-pack/next-action-report.yaml"))
+        .expect("next action report should be written");
+    assert!(report.contains("id: promote-structure-proposal-edge-cli-workflow"));
+    assert!(report.contains("missing_promotion_event=true"));
+    assert!(report.contains("promotion_target=cli_command"));
+}

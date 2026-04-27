@@ -1,4 +1,4 @@
-use clap::{Parser, Subcommand};
+use clap::{Parser, Subcommand, ValueEnum};
 use std::path::PathBuf;
 
 #[derive(Parser, Debug)]
@@ -73,6 +73,84 @@ pub enum Commands {
         pack: String,
     },
 
+    /// Inspect or update structure proposal lifecycle records
+    Proposal {
+        #[command(subcommand)]
+        command: ProposalCommands,
+    },
+
+    /// Export or serve the local control-room graph
+    Graph {
+        #[command(subcommand)]
+        command: GraphCommands,
+    },
+
     /// Output JSON schemas for domain types
     Schema,
+}
+
+#[derive(Subcommand, Debug)]
+pub enum GraphCommands {
+    /// Export the local control-room graph artifacts
+    Export,
+
+    /// Emit ranked build surfaces from graph pressure
+    Tasks,
+
+    /// Serve the local control-room viewer on 127.0.0.1
+    Serve {
+        /// Localhost port
+        #[arg(long, default_value_t = 4177)]
+        port: u16,
+    },
+}
+
+#[derive(Subcommand, Debug)]
+pub enum ProposalCommands {
+    /// List structural edges, proposals, decisions, and promotion events
+    List {
+        /// Pack name
+        pack: String,
+    },
+
+    /// Record an accept, deny, or defer decision for a structure proposal
+    Decide {
+        /// Pack name
+        pack: String,
+        /// Structure proposal name
+        proposal: String,
+        /// Decision status
+        #[arg(long)]
+        status: ProposalDecisionArg,
+        /// Decision reason
+        #[arg(long)]
+        reason: String,
+        /// Deciding authority
+        #[arg(long, default_value = "alex")]
+        decided_by: String,
+    },
+
+    /// Record that an accepted proposal became a concrete artifact
+    Promote {
+        /// Pack name
+        pack: String,
+        /// Structure proposal name
+        proposal: String,
+        /// Promoted artifact path or identifier
+        #[arg(long)]
+        artifact: String,
+        /// Validation report reference proving promotion
+        #[arg(long)]
+        validation_report: String,
+        /// Audit event reference proving promotion
+        #[arg(long)]
+        audit_event: String,
+    },
+}
+
+#[derive(Clone, Debug, ValueEnum)]
+pub enum ProposalDecisionArg {
+    Accepted,
+    Denied,
+    Deferred,
 }

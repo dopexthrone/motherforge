@@ -37,6 +37,13 @@ pub fn run(pack_name: &str, storage: impl Storage) -> Result<()> {
         authority_policy_count: ir.authority_policies.len(),
         testbench_count: ir.testbenches.len(),
         memory_unit_count: ir.memory_units.len(),
+        semantic_intent_count: ir.semantic_intents.len(),
+        excavated_meaning_count: ir.excavated_meanings.len(),
+        action_graph_count: ir.action_graphs.len(),
+        structural_edge_count: ir.structural_edges.len(),
+        structure_proposal_count: ir.structure_proposals.len(),
+        promotion_decision_count: ir.promotion_decisions.len(),
+        promotion_event_count: ir.promotion_events.len(),
         verification_rule_count: ir.verification_rules.len(),
         governance_rule_count: ir.governance_rules.len(),
         warnings: warnings.clone(),
@@ -48,6 +55,13 @@ pub fn run(pack_name: &str, storage: impl Storage) -> Result<()> {
             format!("authority_policies={}", ir.authority_policies.len()),
             format!("testbenches={}", ir.testbenches.len()),
             format!("memory_units={}", ir.memory_units.len()),
+            format!("semantic_intents={}", ir.semantic_intents.len()),
+            format!("excavated_meanings={}", ir.excavated_meanings.len()),
+            format!("action_graphs={}", ir.action_graphs.len()),
+            format!("structural_edges={}", ir.structural_edges.len()),
+            format!("structure_proposals={}", ir.structure_proposals.len()),
+            format!("promotion_decisions={}", ir.promotion_decisions.len()),
+            format!("promotion_events={}", ir.promotion_events.len()),
             format!("verification_rules={}", ir.verification_rules.len()),
             format!("governance_rules={}", ir.governance_rules.len()),
         ],
@@ -90,6 +104,13 @@ pub fn run(pack_name: &str, storage: impl Storage) -> Result<()> {
     println!("  Authority Policies: {}", ir.authority_policies.len());
     println!("  Testbenches:   {}", ir.testbenches.len());
     println!("  Memory Units:  {}", ir.memory_units.len());
+    println!("  Semantic Intents: {}", ir.semantic_intents.len());
+    println!("  Excavated Meanings: {}", ir.excavated_meanings.len());
+    println!("  Action Graphs: {}", ir.action_graphs.len());
+    println!("  Structural Edges: {}", ir.structural_edges.len());
+    println!("  Structure Proposals: {}", ir.structure_proposals.len());
+    println!("  Promotion Decisions: {}", ir.promotion_decisions.len());
+    println!("  Promotion Events: {}", ir.promotion_events.len());
     println!("  Verification Rules: {}", ir.verification_rules.len());
     println!("  Governance Rules:   {}", ir.governance_rules.len());
     println!("  Warnings:     {}", warnings.len());

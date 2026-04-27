@@ -2,6 +2,9 @@
 
 MotherForge v0 is a local-first Rust compiler kernel.
 
+MotherForge is one component inside the Motherlabs ecosystem. It must not be
+drawn or reasoned about as the whole ecosystem.
+
 The load-bearing flow is:
 
 ```text
@@ -18,3 +21,6 @@ Hard boundaries:
 - generated artifacts must pass validation before admission
 
 TUI is an inspector over the kernel, not the kernel.
+
+The control-room graph is an inspector over the ecosystem. It is not
+MotherForge, not Motherlabs, and not the internal operating system.

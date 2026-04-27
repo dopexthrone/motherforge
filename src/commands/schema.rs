@@ -15,6 +15,18 @@ pub fn run() -> Result<()> {
         schemars::schema_for!(crate::domain::AgentEconomicAuthorityPolicy);
     let testbench_schema = schemars::schema_for!(crate::domain::Testbench);
     let memory_unit_schema = schemars::schema_for!(crate::domain::MemoryUnit);
+    let semantic_intent_schema = schemars::schema_for!(crate::domain::SemanticIntent);
+    let excavated_meaning_schema = schemars::schema_for!(crate::domain::ExcavatedMeaning);
+    let action_graph_schema = schemars::schema_for!(crate::domain::ActionGraph);
+    let structural_edge_schema = schemars::schema_for!(crate::domain::StructuralEdge);
+    let structure_proposal_schema = schemars::schema_for!(crate::domain::StructureProposal);
+    let promotion_decision_schema = schemars::schema_for!(crate::domain::PromotionDecision);
+    let promotion_event_schema = schemars::schema_for!(crate::domain::PromotionEvent);
+    let system_graph_schema = schemars::schema_for!(crate::domain::SystemGraph);
+    let graph_node_schema = schemars::schema_for!(crate::domain::GraphNode);
+    let graph_edge_schema = schemars::schema_for!(crate::domain::GraphEdge);
+    let health_signal_schema = schemars::schema_for!(crate::domain::HealthSignal);
+    let build_surface_schema = schemars::schema_for!(crate::domain::BuildSurfaceRecommendation);
 
     println!("--- AgentSystem ---");
     println!("{}", serde_json::to_string_pretty(&agent_system_schema)?);
@@ -66,6 +78,63 @@ pub fn run() -> Result<()> {
 
     println!("--- MemoryUnit ---");
     println!("{}", serde_json::to_string_pretty(&memory_unit_schema)?);
+    println!();
+
+    println!("--- SemanticIntent ---");
+    println!("{}", serde_json::to_string_pretty(&semantic_intent_schema)?);
+    println!();
+
+    println!("--- ExcavatedMeaning ---");
+    println!(
+        "{}",
+        serde_json::to_string_pretty(&excavated_meaning_schema)?
+    );
+    println!();
+
+    println!("--- ActionGraph ---");
+    println!("{}", serde_json::to_string_pretty(&action_graph_schema)?);
+    println!();
+
+    println!("--- StructuralEdge ---");
+    println!("{}", serde_json::to_string_pretty(&structural_edge_schema)?);
+    println!();
+
+    println!("--- StructureProposal ---");
+    println!(
+        "{}",
+        serde_json::to_string_pretty(&structure_proposal_schema)?
+    );
+    println!();
+
+    println!("--- PromotionDecision ---");
+    println!(
+        "{}",
+        serde_json::to_string_pretty(&promotion_decision_schema)?
+    );
+    println!();
+
+    println!("--- PromotionEvent ---");
+    println!("{}", serde_json::to_string_pretty(&promotion_event_schema)?);
+    println!();
+
+    println!("--- SystemGraph ---");
+    println!("{}", serde_json::to_string_pretty(&system_graph_schema)?);
+    println!();
+
+    println!("--- GraphNode ---");
+    println!("{}", serde_json::to_string_pretty(&graph_node_schema)?);
+    println!();
+
+    println!("--- GraphEdge ---");
+    println!("{}", serde_json::to_string_pretty(&graph_edge_schema)?);
+    println!();
+
+    println!("--- HealthSignal ---");
+    println!("{}", serde_json::to_string_pretty(&health_signal_schema)?);
+    println!();
+
+    println!("--- BuildSurfaceRecommendation ---");
+    println!("{}", serde_json::to_string_pretty(&build_surface_schema)?);
 
     Ok(())
 }

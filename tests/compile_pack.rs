@@ -68,6 +68,13 @@ fn test_compile_writes_schema_backed_report() {
     assert!(report.contains("authority_policy_count: 1"));
     assert!(report.contains("testbench_count: 1"));
     assert!(report.contains("memory_unit_count: 2"));
+    assert!(report.contains("semantic_intent_count: 1"));
+    assert!(report.contains("excavated_meaning_count: 1"));
+    assert!(report.contains("action_graph_count: 1"));
+    assert!(report.contains("structural_edge_count: 1"));
+    assert!(report.contains("structure_proposal_count: 1"));
+    assert!(report.contains("promotion_decision_count: 1"));
+    assert!(report.contains("promotion_event_count: 1"));
     assert!(report.contains("verification_rule_count: 2"));
     assert!(report.contains("governance_rule_count: 2"));
     assert!(report.contains("approval_required: false"));

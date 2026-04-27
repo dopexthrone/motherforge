@@ -20,6 +20,9 @@ packs/
 specs/
 *.jsonl
 
+# Local agent/operator setup
+.codex/
+
 # Local private operating knowledge
 local/
 

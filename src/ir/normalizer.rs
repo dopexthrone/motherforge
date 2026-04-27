@@ -32,6 +32,14 @@ pub fn normalize(ir: &mut AgentSystemIR) {
     // Sort memory units by name
     ir.memory_units.sort_by(|a, b| a.name.cmp(&b.name));
 
+    ir.semantic_intents.sort_by(|a, b| a.name.cmp(&b.name));
+    ir.excavated_meanings.sort_by(|a, b| a.name.cmp(&b.name));
+    ir.action_graphs.sort_by(|a, b| a.name.cmp(&b.name));
+    ir.structural_edges.sort_by(|a, b| a.name.cmp(&b.name));
+    ir.structure_proposals.sort_by(|a, b| a.name.cmp(&b.name));
+    ir.promotion_decisions.sort_by(|a, b| a.name.cmp(&b.name));
+    ir.promotion_events.sort_by(|a, b| a.name.cmp(&b.name));
+
     // Deterministically sort target_engines
     ir.system
         .target_engines
@@ -68,6 +76,35 @@ pub fn normalize(ir: &mut AgentSystemIR) {
         testbench.replay_cases.sort();
         testbench.permission_gates.sort();
         testbench.performance_gates.sort();
+    }
+
+    for meaning in &mut ir.excavated_meanings {
+        meaning.assumptions.sort();
+        meaning.non_goals.sort();
+        meaning.semantic_questions.sort();
+    }
+
+    for graph in &mut ir.action_graphs {
+        graph.nodes.sort_by(|a, b| a.id.cmp(&b.id));
+        for node in &mut graph.nodes {
+            node.required_evidence.sort();
+        }
+    }
+
+    for edge in &mut ir.structural_edges {
+        edge.evidence.sort();
+    }
+
+    for proposal in &mut ir.structure_proposals {
+        proposal.required_evidence.sort();
+    }
+
+    for decision in &mut ir.promotion_decisions {
+        decision.evidence.sort();
+    }
+
+    for event in &mut ir.promotion_events {
+        event.evidence.sort();
     }
 }
 

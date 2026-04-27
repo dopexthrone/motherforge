@@ -12,9 +12,10 @@ Local-only knowledge belongs under:
 
 ```text
 local/
+.codex/
 ```
 
-The local folder is ignored by git.
+These folders are ignored by git.
 
 Agents may use local-only notes for alignment, but must only promote public-safe summaries into tracked docs.
 
@@ -361,6 +362,54 @@ Proof gate:
 Output: research brief, cookbook patch, automation candidate, skill candidate, or validator backlog item.
 
 Promotion rule: one-off insight stays research; repeated method becomes recipe or skill.
+
+## Recipe 021: Semantic Intent Excavation
+
+Purpose: Turn compressed founder-level direction into validated work without asking for technical task specs.
+
+When to use: Vague intent, CEO-style steering, chatlog instructions, ambient build requests, OpenClaw teaching, or product direction.
+
+Route:
+
+```text
+raw intent -> semantic intent -> excavated meaning -> action graph -> testbench -> validation -> report -> promotion
+```
+
+Proof gate:
+
+- desired outcome is explicit
+- assumptions and non-goals are named
+- action nodes have skill routes and validation gates
+- high-risk actions are approval-gated and audited
+- output returns evidence to semantic authority
+
+Output: `intent.yaml`, action graph, report, skill candidate, validator candidate, or automation candidate.
+
+Promotion rule: repeated action graphs become skills, validators, automations, or graph-control-room nodes.
+
+## Recipe 022: Structure Proposal Admission
+
+Purpose: Capture emerging structure without turning every idea into law or losing it as chat residue.
+
+When to use: New system edges, repeated friction, validator candidates, skill candidates, automation candidates, memory candidates, promotion decisions, or recursive self-improvement proposals.
+
+Route:
+
+```text
+observation -> structural edge -> proposal -> decision -> promotion -> recompile -> validation -> audit
+```
+
+Proof gate:
+
+- edge has source role, trust level, observed pattern, proposed structure, and evidence
+- accepted proposal has promotion target, validation gate, and required evidence
+- denied proposal has denial reason
+- promotion decision is audited
+- high-risk promotion target requires approval
+
+Output: `proposals.yaml`, validator finding, decision record, promoted artifact, or audit evidence.
+
+Promotion rule: accepted is not promoted; only validated artifacts become promoted structure.
 
 ## Recipe 011: Local Operating Knowledge
 

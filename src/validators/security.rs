@@ -144,6 +144,117 @@ impl Validator for SecurityValidator {
             }
         }
 
+        for meaning in &ir.excavated_meanings {
+            if matches!(meaning.confidence, crate::domain::ConfidenceLevel::Low)
+                && meaning.promotion_target.eq_ignore_ascii_case("law")
+            {
+                findings.push(ValidationFinding {
+                    path: format!("excavated_meanings.{}.promotion_target", meaning.name),
+                    problem: format!(
+                        "Low-confidence excavated meaning '{}' cannot be promoted as law",
+                        meaning.name
+                    ),
+                    severity: Severity::Error,
+                    remediation:
+                        "Promote low-confidence meaning to report, question, or hypothesis instead"
+                            .into(),
+                });
+            }
+        }
+
+        for graph in &ir.action_graphs {
+            for node in &graph.nodes {
+                if node.authority_class.is_high_risk()
+                    && (!node.approval_required || !node.audit_required)
+                {
+                    findings.push(ValidationFinding {
+                        path: format!("action_graphs.{}.nodes.{}.authority_class", graph.name, node.id),
+                        problem: format!(
+                            "High-risk action node '{}' lacks approval or audit gate",
+                            node.name
+                        ),
+                        severity: Severity::Error,
+                        remediation: "Set approval_required and audit_required to true for high-risk action nodes".into(),
+                    });
+                }
+            }
+        }
+
+        for edge in &ir.structural_edges {
+            if matches!(edge.source_role, crate::domain::ContextRole::Law)
+                && matches!(
+                    edge.trust_level,
+                    crate::domain::TrustLevel::Unknown | crate::domain::TrustLevel::Untrusted
+                )
+            {
+                findings.push(ValidationFinding {
+                    path: format!("structural_edges.{}.source_role", edge.name),
+                    problem: format!(
+                        "Structural edge '{}' has Law role but trust level is '{:?}'",
+                        edge.name, edge.trust_level
+                    ),
+                    severity: Severity::Error,
+                    remediation:
+                        "Law-role structural edges must come from trusted, internal, or external sources"
+                            .into(),
+                });
+            }
+            if matches!(
+                edge.status,
+                crate::domain::ProposalStatus::Accepted | crate::domain::ProposalStatus::Promoted
+            ) && matches!(
+                edge.trust_level,
+                crate::domain::TrustLevel::Unknown | crate::domain::TrustLevel::Untrusted
+            ) {
+                findings.push(ValidationFinding {
+                    path: format!("structural_edges.{}.trust_level", edge.name),
+                    problem: format!(
+                        "Structural edge '{}' cannot be accepted from '{:?}' trust",
+                        edge.name, edge.trust_level
+                    ),
+                    severity: Severity::Error,
+                    remediation:
+                        "Keep untrusted edges proposed/deferred until evidence upgrades their trust"
+                            .into(),
+                });
+            }
+        }
+
+        for proposal in &ir.structure_proposals {
+            if proposal.status.requires_promotion_evidence()
+                && is_high_risk_promotion_target(&proposal.promotion_target)
+                && !proposal.approval_required
+            {
+                findings.push(ValidationFinding {
+                    path: format!("structure_proposals.{}.approval_required", proposal.name),
+                    problem: format!(
+                        "High-risk structure proposal '{}' does not require approval",
+                        proposal.name
+                    ),
+                    severity: Severity::Error,
+                    remediation:
+                        "Set approval_required to true for live, public, payment, deploy, or production targets"
+                            .into(),
+                });
+            }
+        }
+
+        for decision in &ir.promotion_decisions {
+            if !decision.audit_required {
+                findings.push(ValidationFinding {
+                    path: format!("promotion_decisions.{}.audit_required", decision.name),
+                    problem: format!(
+                        "Promotion decision '{}' does not require audit",
+                        decision.name
+                    ),
+                    severity: Severity::Error,
+                    remediation:
+                        "Set audit_required to true for every accept, deny, or defer decision"
+                            .into(),
+                });
+            }
+        }
+
         // 7. Local-only operating notes must never enter pack specs.
         // The local/ tree can guide agents on this machine, but emitted packs
         // and tracked specs may only carry public-safe summaries.
@@ -189,6 +300,25 @@ impl Validator for SecurityValidator {
 
         findings
     }
+}
+
+fn is_high_risk_promotion_target(target: &str) -> bool {
+    let target = target.to_lowercase();
+    [
+        "network",
+        "browser",
+        "database",
+        "secret",
+        "email",
+        "payment",
+        "deploy",
+        "production",
+        "public",
+        "billing",
+        "dns",
+    ]
+    .iter()
+    .any(|needle| target.contains(needle))
 }
 
 fn is_economic_tool(policy: &crate::domain::ToolPolicy) -> bool {

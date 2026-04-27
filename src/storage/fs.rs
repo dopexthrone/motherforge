@@ -136,6 +136,25 @@ impl FilesystemStorage {
             }
         }
 
+        // Try to read semantic authority interface definitions
+        let intent_path = spec_dir.join("intent.yaml");
+        if intent_path.exists() {
+            let content = fs::read_to_string(&intent_path)?;
+            if !content.trim().is_empty() {
+                full_yaml.push('\n');
+                full_yaml.push_str(&content);
+            }
+        }
+
+        let proposals_path = spec_dir.join("proposals.yaml");
+        if proposals_path.exists() {
+            let content = fs::read_to_string(&proposals_path)?;
+            if !content.trim().is_empty() {
+                full_yaml.push('\n');
+                full_yaml.push_str(&content);
+            }
+        }
+
         // Parse using the existing IR parser
         ir::parser::parse_spec(&full_yaml)
             .with_context(|| format!("Failed to parse combined spec for pack '{pack_name}'"))

@@ -1,4 +1,8 @@
 use crate::domain::{
+    ActionAuthorityClass, ActionGraph, ActionNode, AmbiguityLevel, ConfidenceLevel,
+    ExcavatedMeaning, SemanticIntent,
+};
+use crate::domain::{
     Agent, AgentEconomicAuthorityPolicy, AgentSystem, CheckType, ContextRole, ContextSource,
     EconomicActionType, Enforcement, EntityId, EscalationRule, GovernanceRule, InvocationMode,
     MemoryStatus, MemoryType, MemoryUnit, MerchantTrustLevel, PermissionLevel, RiskLevel, Severity,
@@ -20,6 +24,9 @@ pub fn build_self_pack_ir() -> AgentSystemIR {
     let authority_policies = build_authority_policies();
     let testbenches = build_testbenches();
     let memory_units = build_memory_units();
+    let semantic_intents = build_semantic_intents();
+    let excavated_meanings = build_excavated_meanings();
+    let action_graphs = build_action_graphs();
 
     let mut ir = AgentSystemIR::new(system);
     ir.agents = agents;
@@ -31,6 +38,9 @@ pub fn build_self_pack_ir() -> AgentSystemIR {
     ir.authority_policies = authority_policies;
     ir.testbenches = testbenches;
     ir.memory_units = memory_units;
+    ir.semantic_intents = semantic_intents;
+    ir.excavated_meanings = excavated_meanings;
+    ir.action_graphs = action_graphs;
     ir
 }
 
@@ -663,4 +673,82 @@ fn build_memory_units() -> Vec<MemoryUnit> {
             status: MemoryStatus::Active,
         },
     ]
+}
+
+fn build_semantic_intents() -> Vec<SemanticIntent> {
+    vec![SemanticIntent {
+        id: EntityId::from_content("semantic-intent", "motherforge-self-host"),
+        name: "motherforge-self-host".to_string(),
+        raw_intent: "Use MotherForge to compile and improve its own governed agent-system packs."
+            .to_string(),
+        source: "self-pack".to_string(),
+        semantic_authority: "alex".to_string(),
+        desired_outcome:
+            "A self-pack that preserves repo law, validates itself, and reports proof.".to_string(),
+        authority_boundary:
+            "Local compile, validate, emit, report, and audit only; no outward actions.".to_string(),
+        ambiguity_level: AmbiguityLevel::Low,
+        confidence: ConfidenceLevel::High,
+    }]
+}
+
+fn build_excavated_meanings() -> Vec<ExcavatedMeaning> {
+    vec![ExcavatedMeaning {
+        id: EntityId::from_content("meaning", "motherforge-self-host-meaning"),
+        name: "motherforge-self-host-meaning".to_string(),
+        intent_ref: "motherforge-self-host".to_string(),
+        inferred_meaning:
+            "MotherForge should prove that its own compiler kernel can preserve intent through validation and emitted artifacts."
+                .to_string(),
+        assumptions: vec![
+            "Self-hosting stays local-first in v0.".to_string(),
+            "Generated output is not successful until admitted.".to_string(),
+        ],
+        non_goals: vec![
+            "Do not add live orchestration.".to_string(),
+            "Do not add network, database, cloud auth, or external LLM calls.".to_string(),
+        ],
+        semantic_questions: vec![],
+        confidence: ConfidenceLevel::High,
+        promotion_target: "action_graph".to_string(),
+    }]
+}
+
+fn build_action_graphs() -> Vec<ActionGraph> {
+    vec![ActionGraph {
+        id: EntityId::from_content("action-graph", "motherforge-self-host-graph"),
+        name: "motherforge-self-host-graph".to_string(),
+        meaning_ref: "motherforge-self-host-meaning".to_string(),
+        nodes: vec![
+            ActionNode {
+                id: "compile-self-pack".to_string(),
+                name: "Compile self-pack".to_string(),
+                action: "Generate the MotherForge self-pack from canonical domain structures."
+                    .to_string(),
+                skill_route: "self-host-improvement".to_string(),
+                authority_class: ActionAuthorityClass::Local,
+                approval_required: false,
+                audit_required: true,
+                validation_gate: "self-pack can be validated".to_string(),
+                required_evidence: vec!["self-pack output".to_string()],
+                promotion_target: "pack".to_string(),
+            },
+            ActionNode {
+                id: "validate-self-pack".to_string(),
+                name: "Validate self-pack".to_string(),
+                action: "Run validators and reject missing governance, testbench, memory, or semantic intent."
+                    .to_string(),
+                skill_route: "validate-agent-system".to_string(),
+                authority_class: ActionAuthorityClass::Local,
+                approval_required: false,
+                audit_required: true,
+                validation_gate: "validation report is admitted".to_string(),
+                required_evidence: vec!["validation-report.yaml".to_string()],
+                promotion_target: "audit".to_string(),
+            },
+        ],
+        stop_condition: "Stop on PACK_REJECTED or authority-boundary violation.".to_string(),
+        report_contract: "Report evidence, validation status, gaps, and carrying-forward slice."
+            .to_string(),
+    }]
 }

@@ -290,3 +290,57 @@ Output artifact: fixture and validator backlog.
 Triage signal: missing failure case, missing replay, missing proof contract, or acceptance criteria that depend on agent self-report.
 
 Approval gate: implementation requires a normal task branch and verification.
+
+## Candidate 014: System Graph Health Exporter
+
+Purpose: Compile MotherForge, Ada, OpenClaw, worker agents, skills, validators, memory, reports, tools, and external surfaces into one machine-readable system graph.
+
+Cadence: After major compiler, skill, automation, or architecture changes.
+
+Skill or recipe: Recipe 021 and docs/system-closure-and-control-room.md.
+
+Allowed actions: inspect repo specs, docs, emitted packs, validators, automation candidates, reports, and public-safe external surface references; emit a local graph artifact.
+
+Forbidden actions: reading secrets, calling live APIs, mutating production, publishing, deployment, outreach, billing, DNS, or granting new autonomous authority.
+
+Output artifact: local system graph JSON plus compact graph health report.
+
+Triage signal: missing node ownership, missing validation gate, stale proof, broken runtime bridge, unclassified external dependency, or disconnected action graph.
+
+Approval gate: report and local artifact only until graph schema and health rules are admitted.
+
+## Candidate 015: Control Room Health Auditor
+
+Purpose: Turn the system graph into reactor-board health signals: lights, pressure gauges, valve states, endpoint status, proof age, and build-surface recommendations.
+
+Cadence: Weekly, and before intensive build loops.
+
+Skill or recipe: docs/system-closure-and-control-room.md and Recipe 021.
+
+Allowed actions: inspect the local system graph, verification reports, automation reports, failure ledger, validator results, OpenClaw health notes, and emitted pack integrity reports.
+
+Forbidden actions: changing live systems, restarting services, touching secrets, publishing, deployment, outreach, billing, DNS, or production mutation.
+
+Output artifact: control-room health report with green/yellow/red node states and ranked build surfaces.
+
+Triage signal: red node, pressure spike, stale verification, missing endpoint contract, failed automation, or high-leverage next build surface.
+
+Approval gate: report-only until the health evaluator is validated against known-good and known-bad fixtures.
+
+## Candidate 016: Daily Control Room Build Surface Compiler
+
+Purpose: Turn the local system graph into ranked build surfaces for the next operating day.
+
+Cadence: Daily, before Alex check-in.
+
+Skill or recipe: docs/system-closure-and-control-room.md and Recipe 021.
+
+Allowed actions: run local graph export, read `.motherforge/control-room/system-graph.json`, emit `.motherforge/control-room/build-surfaces.json`, and summarize the top red/yellow nodes.
+
+Forbidden actions: executing the recommended tasks, changing live systems, restarting services, touching secrets, publishing, deployment, outreach, billing, DNS, or production mutation.
+
+Output artifact: ranked build-surface report and local build-surfaces JSON.
+
+Triage signal: new red node, new yellow node, missing evidence, stale report, unverified OpenClaw bridge, or repeated unresolved build surface.
+
+Approval gate: report-only until a task is selected and run through normal branch and verification gates.

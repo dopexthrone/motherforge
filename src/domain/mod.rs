@@ -30,6 +30,24 @@ pub use memory_unit::{MemoryStatus, MemoryType, MemoryUnit};
 pub mod testbench;
 pub use testbench::Testbench;
 
+pub mod semantic_authority;
+pub use semantic_authority::{
+    ActionAuthorityClass, ActionGraph, ActionNode, AmbiguityLevel, ConfidenceLevel,
+    ExcavatedMeaning, SemanticIntent,
+};
+
+pub mod structure_proposal;
+pub use structure_proposal::{
+    PromotionDecision, PromotionEvent, ProposalStatus, StructuralEdge, StructuralEdgeType,
+    StructureProposal,
+};
+
+pub mod system_graph;
+pub use system_graph::{
+    BuildSurfaceRecommendation, GraphEdge, GraphGauge, GraphHealthState, GraphNode, HealthSignal,
+    SystemGraph,
+};
+
 pub mod economic_authority;
 pub use economic_authority::{
     AgentEconomicAuthorityPolicy, EconomicActionType, MerchantTrustLevel,

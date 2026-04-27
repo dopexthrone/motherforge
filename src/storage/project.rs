@@ -125,6 +125,8 @@ operators:
       - "context.yaml"
       - "testbench.yaml"
       - "memory.yaml"
+      - "intent.yaml"
+      - "proposals.yaml"
     emitted_outputs:
       - "manifest.yaml"
       - "AGENTS.md"
@@ -388,6 +390,138 @@ operators:
     )
     .with_context(|| format!("Failed to write memory.yaml to {}", memory_yaml.display()))?;
 
+    let intent_yaml = pack_dir.join("intent.yaml");
+    fs::write(
+        &intent_yaml,
+        r#"semantic_intents:
+  - name: "founder-level-intent"
+    raw_intent: "Compile vague human intent into a governed agent-system pack without forcing the human to write technical specs."
+    source: "workspace"
+    semantic_authority: "alex"
+    desired_outcome: "A validated pack that preserves intent, routes work, and reports proof."
+    authority_boundary: "Local compile, validate, emit, report, and audit only. No public, production, payment, email, secrets, DNS, deployment, or outreach action."
+    ambiguity_level: "medium"
+    confidence: "high"
+excavated_meanings:
+  - name: "intent-to-governed-work"
+    intent_ref: "founder-level-intent"
+    inferred_meaning: "The human supplies semantic direction; MotherForge turns it into structured work with gates, evidence, and promotion targets."
+    assumptions:
+      - "Technical implementation details should be inferred from repo law and validators."
+      - "Outward actions remain approval-gated."
+    non_goals:
+      - "Do not ask the human for low-level library or schema choices."
+      - "Do not execute live business or production actions."
+    semantic_questions: []
+    confidence: "high"
+    promotion_target: "action_graph"
+action_graphs:
+  - name: "semantic-intent-to-pack"
+    meaning_ref: "intent-to-governed-work"
+    nodes:
+      - id: "classify-intent"
+        name: "Classify intent"
+        action: "Classify raw intent into role, desired outcome, ambiguity, authority boundary, and promotion target."
+        skill_route: "compile-intent"
+        authority_class: "local"
+        approval_required: false
+        audit_required: true
+        validation_gate: "semantic intent has desired outcome and authority boundary"
+        required_evidence:
+          - "intent.yaml"
+          - "validation-report.yaml"
+        promotion_target: "memory_unit"
+      - id: "compile-testbench"
+        name: "Compile testbench"
+        action: "Turn desired outcome into positive fixtures, negative fixtures, replay cases, and proof contract."
+        skill_route: "agentic-testbench-compilation"
+        authority_class: "local"
+        approval_required: false
+        audit_required: true
+        validation_gate: "testbench rejects self-judged success"
+        required_evidence:
+          - "testbench.yaml"
+          - "validation-report.yaml"
+        promotion_target: "validator_backlog"
+      - id: "report-to-authority"
+        name: "Report to semantic authority"
+        action: "Return compact proof, blockers, risks, and carrying-forward slice."
+        skill_route: "ambient-build-loop"
+        authority_class: "local"
+        approval_required: false
+        audit_required: true
+        validation_gate: "report names evidence and remaining gaps"
+        required_evidence:
+          - "validation-report.yaml"
+          - "audit event"
+        promotion_target: "report"
+    stop_condition: "Stop if validation fails, authority boundary is exceeded, or source truth is contradictory."
+    report_contract: "Return changed files, commands run, validation status, gaps, and carrying-forward slice."
+"#,
+    )
+    .with_context(|| format!("Failed to write intent.yaml to {}", intent_yaml.display()))?;
+
+    let proposals_yaml = pack_dir.join("proposals.yaml");
+    fs::write(
+        &proposals_yaml,
+        r#"structural_edges:
+  - name: "proposal-engine-required"
+    source_ref: "docs/system-cookbook.md"
+    source_role: "evidence"
+    trust_level: "internal"
+    edge_type: "workflow"
+    observed_pattern: "New structures can surface from failures, reports, chat residue, and automation outputs."
+    proposed_structure: "Capture structural edges and route them through proposal, decision, promotion, validation, and audit."
+    affected_system: "motherforge"
+    risk_level: "low"
+    value: "prevents momentum loss and ungoverned scope growth"
+    evidence:
+      - "docs/system-cookbook.md"
+      - "docs/intent-compiler.md"
+    status: "proposed"
+structure_proposals:
+  - name: "structure-proposal-engine"
+    edge_ref: "proposal-engine-required"
+    proposal: "Record structural edges, decide accept/deny/defer, and promote accepted structure into validated artifacts."
+    rationale: "MotherForge needs a local-first way to preserve emerging structure without treating every idea as law."
+    status: "accepted"
+    promotion_target: "schema"
+    validation_gate: "Schema and validators include structural edge proposal lifecycle types."
+    required_evidence:
+      - "schema output"
+      - "validation report"
+    approval_required: false
+    denial_reason: null
+    recompile_required: true
+promotion_decisions:
+  - name: "accept-structure-proposal-engine"
+    proposal_ref: "structure-proposal-engine"
+    status: "accepted"
+    decided_by: "repository-law"
+    reason: "Repeated system observations must become admitted structure or explicit denials."
+    audit_required: true
+    evidence:
+      - "AGENTS.md"
+      - "docs/system-cookbook.md"
+promotion_events:
+  - name: "promote-structure-proposal-engine"
+    proposal_ref: "structure-proposal-engine"
+    promoted_artifact: "proposals.yaml"
+    validation_report_ref: "packs/<pack>/validation-report.yaml"
+    audit_event_ref: ".motherforge/audit.jsonl"
+    recompile_required: true
+    evidence:
+      - "proposals.yaml"
+      - "validation-report.yaml"
+"#,
+    )
+    .with_context(|| {
+        format!(
+            "Failed to write proposals.yaml to {}",
+            proposals_yaml.display()
+        )
+    })?;
+
     println!("Created pack scaffold: specs/{name}/");
     println!("  - system.yaml");
     println!("  - agents.yaml");
@@ -399,6 +533,8 @@ operators:
     println!("  - context.yaml");
     println!("  - testbench.yaml");
     println!("  - memory.yaml");
+    println!("  - intent.yaml");
+    println!("  - proposals.yaml");
     Ok(())
 }
 

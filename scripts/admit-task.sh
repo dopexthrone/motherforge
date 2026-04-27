@@ -30,7 +30,7 @@ if [[ ! -f "$report" ]]; then
   exit 1
 fi
 
-if rg -n "(SECRET|TOKEN|PASSWORD|API_KEY|BEGIN PRIVATE KEY)" --glob '!target/**' --glob '!intake/**' . >/tmp/motherforge-secret-scan.txt; then
+if rg --no-ignore -n "(SECRET|TOKEN|PASSWORD|API_KEY|BEGIN PRIVATE KEY)" --glob '!target/**' --glob '!intake/**' --glob '!scripts/admit-task.sh' . >/tmp/motherforge-secret-scan.txt; then
   echo "Potential secret-like text found. Review before admission:" >&2
   cat /tmp/motherforge-secret-scan.txt >&2
   exit 1

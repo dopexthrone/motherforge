@@ -413,3 +413,174 @@ fn test_validate_rejects_unrecallable_memory_unit() {
         report
     );
 }
+
+#[test]
+fn test_validate_rejects_weak_semantic_authority_interface() {
+    let tmp = TempDir::new().unwrap();
+    let ws = setup_workspace(&tmp);
+
+    let mut cmd = Command::cargo_bin("motherforge").unwrap();
+    cmd.arg("new-pack")
+        .arg("weak-semantic-pack")
+        .current_dir(&ws);
+    cmd.assert().success();
+
+    fs::write(
+        ws.join("specs/weak-semantic-pack/intent.yaml"),
+        r#"semantic_intents:
+  - name: "empty-intent"
+    raw_intent: "do the thing"
+    source: "chat"
+    semantic_authority: "alex"
+    desired_outcome: ""
+    authority_boundary: ""
+    ambiguity_level: "high"
+    confidence: "low"
+excavated_meanings:
+  - name: "weak-meaning"
+    intent_ref: "empty-intent"
+    inferred_meaning: "unclear"
+    assumptions: []
+    non_goals: []
+    semantic_questions: []
+    confidence: "low"
+    promotion_target: "law"
+action_graphs:
+  - name: "weak-graph"
+    meaning_ref: "weak-meaning"
+    nodes:
+      - id: "send"
+        name: "Send outward message"
+        action: "send a public message"
+        skill_route: ""
+        authority_class: "email"
+        approval_required: false
+        audit_required: false
+        validation_gate: ""
+        required_evidence: []
+        promotion_target: ""
+    stop_condition: ""
+    report_contract: ""
+"#,
+    )
+    .unwrap();
+
+    let mut cmd = Command::cargo_bin("motherforge").unwrap();
+    cmd.arg("validate")
+        .arg("weak-semantic-pack")
+        .current_dir(&ws);
+    cmd.assert()
+        .success()
+        .stdout(predicate::str::contains("Status: PACK REJECTED"))
+        .stdout(predicate::str::contains("has no desired outcome"))
+        .stdout(predicate::str::contains("has no assumptions"))
+        .stdout(predicate::str::contains("cannot be promoted as law"))
+        .stdout(predicate::str::contains("has no validation gate"))
+        .stdout(predicate::str::contains("lacks approval or audit gate"));
+
+    let report = fs::read_to_string(ws.join("packs/weak-semantic-pack/validation-report.yaml"))
+        .expect("validation report should be written for rejected pack");
+    assert!(
+        report.contains("semantic_intents.empty-intent.desired_outcome")
+            && report.contains("excavated_meanings.weak-meaning.promotion_target")
+            && report.contains("action_graphs.weak-graph.nodes.send.validation_gate"),
+        "expected semantic authority paths in report, got:\n{}",
+        report
+    );
+}
+
+#[test]
+fn test_validate_rejects_weak_structure_proposal_engine() {
+    let tmp = TempDir::new().unwrap();
+    let ws = setup_workspace(&tmp);
+
+    let mut cmd = Command::cargo_bin("motherforge").unwrap();
+    cmd.arg("new-pack")
+        .arg("weak-proposal-pack")
+        .current_dir(&ws);
+    cmd.assert().success();
+
+    fs::write(
+        ws.join("specs/weak-proposal-pack/proposals.yaml"),
+        r#"structural_edges:
+  - name: "untrusted-law-edge"
+    source_ref: ""
+    source_role: "law"
+    trust_level: "untrusted"
+    edge_type: "validator"
+    observed_pattern: ""
+    proposed_structure: ""
+    affected_system: "motherforge"
+    risk_level: "low"
+    value: "unknown"
+    evidence: []
+    status: "accepted"
+structure_proposals:
+  - name: "unsafe-public-promotion"
+    edge_ref: "untrusted-law-edge"
+    proposal: "publish automatically"
+    rationale: ""
+    status: "accepted"
+    promotion_target: "public deploy"
+    validation_gate: ""
+    required_evidence: []
+    approval_required: false
+    denial_reason: null
+    recompile_required: true
+  - name: "denied-without-reason"
+    edge_ref: "untrusted-law-edge"
+    proposal: "deny but forget why"
+    rationale: "test denial"
+    status: "denied"
+    promotion_target: ""
+    validation_gate: ""
+    required_evidence: []
+    approval_required: false
+    denial_reason: ""
+    recompile_required: false
+promotion_decisions:
+  - name: "unaudited-decision"
+    proposal_ref: "unsafe-public-promotion"
+    status: "accepted"
+    decided_by: "test"
+    reason: ""
+    audit_required: false
+    evidence: []
+promotion_events:
+  - name: "hollow-promotion"
+    proposal_ref: "unsafe-public-promotion"
+    promoted_artifact: ""
+    validation_report_ref: ""
+    audit_event_ref: ""
+    recompile_required: true
+    evidence: []
+"#,
+    )
+    .unwrap();
+
+    let mut cmd = Command::cargo_bin("motherforge").unwrap();
+    cmd.arg("validate")
+        .arg("weak-proposal-pack")
+        .current_dir(&ws);
+    cmd.assert()
+        .success()
+        .stdout(predicate::str::contains("Status: PACK REJECTED"))
+        .stdout(predicate::str::contains("has no observed pattern"))
+        .stdout(predicate::str::contains("has no proposed structure"))
+        .stdout(predicate::str::contains("has Law role but trust level"))
+        .stdout(predicate::str::contains("has no validation gate"))
+        .stdout(predicate::str::contains("does not require approval"))
+        .stdout(predicate::str::contains("has no denial reason"))
+        .stdout(predicate::str::contains("does not require audit"))
+        .stdout(predicate::str::contains("has no promoted artifact"));
+
+    let report = fs::read_to_string(ws.join("packs/weak-proposal-pack/validation-report.yaml"))
+        .expect("validation report should be written for rejected pack");
+    assert!(
+        report.contains("structural_edges.untrusted-law-edge.observed_pattern")
+            && report.contains("structure_proposals.unsafe-public-promotion.validation_gate")
+            && report.contains("promotion_events.hollow-promotion.promoted_artifact"),
+        "expected structure proposal paths in report, got:\n{}",
+        report
+    );
+}

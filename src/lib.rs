@@ -9,6 +9,7 @@ pub mod commands;
 pub mod compiler;
 pub mod domain;
 pub mod emitters;
+pub mod graph;
 pub mod ir;
 pub mod self_host;
 pub mod storage;
