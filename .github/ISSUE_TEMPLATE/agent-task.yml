@@ -1,0 +1,56 @@
+name: Agent compiler task
+description: Compile a MotherForge or Motherlabs agent-system task into a governed implementation slice.
+title: "[agent-task]: "
+labels:
+  - agent-task
+  - needs-triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this for agent-system, compiler, validator, emitter, runtime-pack, governance, or Codex implementation work.
+  - type: textarea
+    id: intent
+    attributes:
+      label: Intent
+      description: What should the system do at the human semantic level?
+    validations:
+      required: true
+  - type: textarea
+    id: source-truth
+    attributes:
+      label: Source truth
+      description: List law, specs, docs, validators, tests, reports, or evidence that must govern this work.
+    validations:
+      required: true
+  - type: textarea
+    id: boundaries
+    attributes:
+      label: Boundaries
+      description: What is explicitly out of scope?
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: Validation
+      description: What command, fixture, validator, or report proves admission?
+      value: |
+        - ./scripts/final-verify.sh
+        - ./scripts/admit-task.sh
+    validations:
+      required: true
+  - type: checkboxes
+    id: forbidden-surfaces
+    attributes:
+      label: Forbidden surfaces
+      options:
+        - label: This task does not require secrets, production mutation, deployment, DNS, billing, payment, email, outreach, or public publishing.
+          required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence expected
+      description: What artifact should exist after the work?
+    validations:
+      required: true

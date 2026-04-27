@@ -1,0 +1,5 @@
+# MotherForge is currently Alex-owned until code ownership is split by subsystem.
+* @alexrozex
+
+# Keep GitHub governance changes under the same owner as the repo.
+/.github/ @alexrozex

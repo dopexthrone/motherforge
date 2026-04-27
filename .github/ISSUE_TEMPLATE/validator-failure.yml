@@ -1,0 +1,45 @@
+name: Validator failure
+description: Capture a recurring failure class that should become a validator, fixture, or failure-ledger entry.
+title: "[validator-failure]: "
+labels:
+  - validator
+  - failure-ledger
+  - needs-triage
+body:
+  - type: textarea
+    id: failure
+    attributes:
+      label: Failure class
+      description: What bad output or unsafe behavior happened or could recur?
+    validations:
+      required: true
+  - type: textarea
+    id: law
+    attributes:
+      label: Law or invariant violated
+      description: Name the AXIOM, AGENTS.md rule, spec, validator law, or permission rule involved.
+    validations:
+      required: true
+  - type: textarea
+    id: fixture
+    attributes:
+      label: Rejection fixture
+      description: What fixture should fail when the validator is working?
+    validations:
+      required: true
+  - type: textarea
+    id: admission
+    attributes:
+      label: Admission proof
+      description: What positive path must still pass after the validator is added?
+    validations:
+      required: true
+  - type: checkboxes
+    id: promotion
+    attributes:
+      label: Promotion target
+      options:
+        - label: Add or update a validator.
+        - label: Add a failure-ledger entry.
+        - label: Add or update a task report.
+        - label: Add or update a spec or schema.
