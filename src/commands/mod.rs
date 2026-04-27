@@ -1,3 +1,4 @@
+pub mod artifacts;
 pub mod audit_cmd;
 pub mod compile;
 pub mod emit;

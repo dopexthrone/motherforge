@@ -1,6 +1,6 @@
 use anyhow::Result;
 use clap::Parser;
-use motherforge::cli::{Cli, Commands, GraphCommands, ProposalCommands};
+use motherforge::cli::{ArtifactCommands, Cli, Commands, GraphCommands, ProposalCommands};
 use motherforge::commands;
 use motherforge::storage::fs::FilesystemStorage;
 use motherforge::storage::project::find_workspace;
@@ -55,6 +55,9 @@ fn main() -> Result<()> {
             GraphCommands::Export => commands::graph::export(storage)?,
             GraphCommands::Tasks => commands::graph::tasks(storage)?,
             GraphCommands::Serve { port } => commands::graph::serve(storage, port)?,
+        },
+        Commands::Artifacts { command } => match command {
+            ArtifactCommands::Preview => commands::artifacts::preview()?,
         },
         Commands::Schema => commands::schema::run()?,
     }

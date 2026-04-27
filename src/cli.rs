@@ -85,8 +85,20 @@ pub enum Commands {
         command: GraphCommands,
     },
 
+    /// Preview admitted MotherForge visual artifacts
+    Artifacts {
+        #[command(subcommand)]
+        command: ArtifactCommands,
+    },
+
     /// Output JSON schemas for domain types
     Schema,
+}
+
+#[derive(Subcommand, Debug)]
+pub enum ArtifactCommands {
+    /// Render a local text preview of the visual vocabulary
+    Preview,
 }
 
 #[derive(Subcommand, Debug)]

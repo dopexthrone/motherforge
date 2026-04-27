@@ -1,0 +1,644 @@
+schema_version: 0.1.0
+status: taste_seed
+purpose: >
+  A small admitted and rejected artifact vocabulary for Motherlabs visual,
+  terminal, graph, report, and runtime-pack surfaces.
+
+taste_direction:
+  desired:
+    - quiet_instrument
+    - spatial_map
+    - reactor_board
+    - compiler_cockpit
+    - evidence_surface
+  rejected:
+    - generic_ai_terminal
+    - neon_sci_fi_dashboard
+    - crypto_command_center
+    - busy_devops_monitor
+    - decorative_glyph_theme
+
+use_case_families:
+  compile_surface:
+    purpose: Show transformation from intent to admitted output.
+    artifacts:
+      - diamond_open
+      - diamond_active
+      - diamond_sealed
+      - flow_next
+      - gate_admits
+      - gate_satisfies
+      - gate_strip
+      - compile_motion
+      - pressure_gauge
+  graph_surface:
+    purpose: Show spatial system structure and trustable navigation.
+    artifacts:
+      - anchor_node
+      - live_point
+      - inspected_point
+      - unresolved_intent
+      - admitted_artifact
+      - contradiction_node
+      - stable_edge
+      - hypothesis_edge
+      - authority_edge
+      - route_edge
+      - graph_halo
+  audit_surface:
+    purpose: Show evidence, receipts, verdicts, and stale proof.
+    artifacts:
+      - admitted_artifact
+      - gate_does_not_admit
+      - evidence_added
+      - report_node
+      - evidence_thread
+      - ledger_timestamp
+      - stale_signal
+  tool_surface:
+    purpose: Show authority, permission, denial, and scoped action.
+    artifacts:
+      - tool_valve_allowed
+      - tool_valve_denied
+      - scoped_write
+      - denied_mark
+      - authority_edge
+      - audit_required_mark
+  memory_surface:
+    purpose: Show classified context, trust, recall, and promotion pressure.
+    artifacts:
+      - evidence_added
+      - memory_cell
+      - weak_evidence_edge
+      - taste_edge
+      - promotion_route
+      - stale_signal
+  signal_surface:
+    purpose: Show external sources, probes, searches, and low-trust context.
+    artifacts:
+      - external_signal
+      - scan_motion
+      - hypothesis_edge
+      - weak_evidence_edge
+      - measured_point
+      - pulse_motion
+  cartography_surface:
+    purpose: Show topology, regions, depth, routes, and coverage.
+    artifacts:
+      - map_anchor
+      - map_orbit
+      - map_corridor
+      - map_region
+      - depth_band
+      - coverage_grid
+  seal_surface:
+    purpose: Show generated, validated, admitted, rejected, stale, or superseded artifacts.
+    artifacts:
+      - loose_generation
+      - validated_seal
+      - admitted_seal
+      - rejected_seal
+      - stale_seal
+      - superseded_seal
+
+admitted_artifacts:
+  - id: open_point
+    glyph: "○"
+    family: point
+    meaning: missing, offline, unfilled, or inactive.
+    preferred_surfaces: [tui, graph, report]
+    avoid_when: the state is pending work rather than absence.
+    fallback: "o"
+
+  - id: live_point
+    glyph: "●"
+    family: point
+    meaning: alive, connected, or present.
+    preferred_surfaces: [tui, graph]
+    avoid_when: the state is merely selected.
+    fallback: "*"
+
+  - id: queued_point
+    glyph: "◌"
+    family: point
+    meaning: queued or waiting.
+    preferred_surfaces: [tui, report]
+    avoid_when: the process has begun.
+    fallback: "o"
+
+  - id: warming_point
+    glyph: "◉"
+    family: point
+    meaning: warming, partial, or initializing.
+    preferred_surfaces: [tui, graph]
+    avoid_when: validation has passed.
+    fallback: "@"
+
+  - id: inspected_point
+    glyph: "⊙"
+    family: point
+    meaning: selected, inspected, or held in focus.
+    preferred_surfaces: [tui, graph, report]
+    avoid_when: state, not focus, is being shown.
+    fallback: "@"
+
+  - id: diamond_open
+    glyph: "◇"
+    family: diamond
+    meaning: unresolved possibility, open intent, or not-yet-compiled input.
+    preferred_surfaces: [tui, graph, runtime_pack]
+    avoid_when: used as generic decoration.
+    fallback: "<>"
+
+  - id: diamond_active
+    glyph: "◈"
+    family: diamond
+    meaning: active compile, selected Mother identity, or current transformation.
+    preferred_surfaces: [tui, graph]
+    avoid_when: every line would receive the brand mark.
+    fallback: "<*>"
+
+  - id: diamond_sealed
+    glyph: "◆"
+    family: diamond
+    meaning: sealed, admitted, or decided artifact.
+    preferred_surfaces: [tui, graph, report]
+    avoid_when: the artifact was generated but not validated.
+    fallback: "[]"
+
+  - id: anchor_node
+    glyph: "⬥"
+    family: graph_node
+    meaning: major spatial anchor or system root.
+    preferred_surfaces: [graph]
+    avoid_when: rendering dense inline text.
+    fallback: "#"
+
+  - id: unresolved_intent
+    glyph: "◇"
+    family: graph_node
+    meaning: intent that needs excavation or validation.
+    preferred_surfaces: [graph, report]
+    avoid_when: intent has been admitted.
+    fallback: "<>"
+
+  - id: admitted_artifact
+    glyph: "◆"
+    family: graph_node
+    meaning: artifact admitted by validation.
+    preferred_surfaces: [graph, report, runtime_pack]
+    avoid_when: only generated output exists.
+    fallback: "[]"
+
+  - id: contradiction_node
+    glyph: "⊗"
+    family: graph_node
+    meaning: contradiction, conflict, or incoherent state.
+    preferred_surfaces: [graph, report]
+    avoid_when: normal failure without contradiction.
+    fallback: "x"
+
+  - id: report_node
+    glyph: "▤"
+    family: graph_node
+    meaning: report, document, receipt, or written evidence.
+    preferred_surfaces: [graph, report]
+    avoid_when: the artifact is executable.
+    fallback: "#"
+
+  - id: external_signal
+    glyph: "⌁"
+    family: graph_node
+    meaning: external source, probe, market signal, or low-trust input.
+    preferred_surfaces: [graph, report]
+    avoid_when: source is already classified as law.
+    fallback: "~"
+
+  - id: gate_admits
+    glyph: "⊢"
+    family: gate
+    meaning: admits, permits, or opens a validated route.
+    preferred_surfaces: [tui, graph, report]
+    avoid_when: approval is still missing.
+    fallback: "|-"
+
+  - id: gate_closes
+    glyph: "⊣"
+    family: gate
+    meaning: closes, blocks, or ends an action path.
+    preferred_surfaces: [tui, graph, report]
+    avoid_when: the state is contradiction rather than denial.
+    fallback: "-|"
+
+  - id: gate_satisfies
+    glyph: "⊨"
+    family: gate
+    meaning: satisfies rule, invariant, or validator.
+    preferred_surfaces: [report, tui]
+    avoid_when: validation has not run.
+    fallback: "|="
+
+  - id: gate_does_not_admit
+    glyph: "⊬"
+    family: gate
+    meaning: validator does not admit.
+    preferred_surfaces: [report, tui, graph]
+    avoid_when: the artifact is merely missing.
+    fallback: "!|-"
+
+  - id: denied_mark
+    glyph: "⊘"
+    family: gate
+    meaning: denied, bypassed, or not applicable.
+    preferred_surfaces: [tui, report]
+    avoid_when: a true error occurred.
+    fallback: "no"
+
+  - id: evidence_added
+    glyph: "⊕"
+    family: gate
+    meaning: evidence, memory, or structure added.
+    preferred_surfaces: [graph, report]
+    avoid_when: addition is unverified promotion.
+    fallback: "+"
+
+  - id: flow_next
+    glyph: "→"
+    family: flow
+    meaning: next step or direct route.
+    preferred_surfaces: [tui, graph, report]
+    avoid_when: relationship is not directional.
+    fallback: "->"
+
+  - id: flow_route
+    glyph: "⇢"
+    family: flow
+    meaning: recommended route or soft transition.
+    preferred_surfaces: [graph, report]
+    avoid_when: dependency is hard.
+    fallback: "=>"
+
+  - id: route_edge
+    glyph: "⇢"
+    family: edge_texture
+    meaning: recommended traversal path or next navigable route.
+    preferred_surfaces: [graph]
+    avoid_when: route is a hard dependency.
+    fallback: "=>"
+
+  - id: flow_retry
+    glyph: "↻"
+    family: flow
+    meaning: retry, re-run, or compile loop.
+    preferred_surfaces: [tui, report]
+    avoid_when: process is one-way.
+    fallback: "again"
+
+  - id: rupture
+    glyph: "↯"
+    family: flow
+    meaning: failure edge, rupture, or broken route.
+    preferred_surfaces: [graph, report]
+    avoid_when: ordinary warning is enough.
+    fallback: "!"
+
+  - id: measured_point
+    glyph: "∙"
+    family: point
+    meaning: measured signal or sampled point.
+    preferred_surfaces: [graph, report]
+    avoid_when: state is binary.
+    fallback: "."
+
+  - id: stable_edge
+    glyph: "────"
+    family: edge_texture
+    meaning: stable dependency or proven relation.
+    preferred_surfaces: [graph, tui]
+    avoid_when: relationship is provisional.
+    fallback: "----"
+
+  - id: hypothesis_edge
+    glyph: "┄┄┄┄"
+    family: edge_texture
+    meaning: hypothesis, candidate route, or proposed structure.
+    preferred_surfaces: [graph, report]
+    avoid_when: relationship is admitted.
+    fallback: "...."
+
+  - id: weak_evidence_edge
+    glyph: "╍╍╍╍"
+    family: edge_texture
+    meaning: weak evidence or low-confidence relation.
+    preferred_surfaces: [graph, report]
+    avoid_when: context is taste only.
+    fallback: "...."
+
+  - id: authority_edge
+    glyph: "━━━━"
+    family: edge_texture
+    meaning: hard authority boundary or permission gate.
+    preferred_surfaces: [graph]
+    avoid_when: edge is only informational.
+    fallback: "===="
+
+  - id: taste_edge
+    glyph: "····"
+    family: edge_texture
+    meaning: taste, low-trust context, or non-law preference.
+    preferred_surfaces: [graph, report]
+    avoid_when: relationship affects permission.
+    fallback: "...."
+
+  - id: pressure_gauge
+    glyph: "▊▊▊▊▊▊░░"
+    family: measurement
+    meaning: pressure, coverage, progress, or confidence.
+    preferred_surfaces: [tui, report]
+    avoid_when: no measured value exists.
+    fallback: "######.."
+
+  - id: sparkline
+    glyph: "▁▂▃▄▅▆▇█"
+    family: measurement
+    meaning: compact trend or time series.
+    preferred_surfaces: [tui, report]
+    avoid_when: no ordered sequence exists.
+    fallback: "._-^"
+
+  - id: graph_halo
+    glyph: "halo"
+    family: spatial_effect
+    meaning: focus, confidence, or selected node gravity.
+    preferred_surfaces: [graph]
+    avoid_when: every node would glow.
+    fallback: "border"
+
+  - id: ledger_timestamp
+    glyph: "00:00:00"
+    family: ledger
+    meaning: compact time marker for audit and report evidence.
+    preferred_surfaces: [report, tui]
+    avoid_when: event order is unknown.
+    fallback: "time"
+
+  - id: gate_strip
+    glyph: "◇ → ◈ → ⊢ → ◆"
+    family: compound
+    meaning: intent to compile to validate to admit.
+    preferred_surfaces: [tui, report, graph]
+    avoid_when: any stage has not happened or is unknown.
+    fallback: "intent -> compile -> validate -> admit"
+
+  - id: evidence_thread
+    glyph: "source ┄ observed ── report ━━ audit"
+    family: compound
+    meaning: source became observed evidence, report, and audit.
+    preferred_surfaces: [report, graph]
+    avoid_when: audit event is missing.
+    fallback: "source -> observed -> report -> audit"
+
+  - id: tool_valve_allowed
+    glyph: "⊢"
+    family: compound
+    meaning: local, scoped, audited tool path is allowed.
+    preferred_surfaces: [tui, report, runtime_pack]
+    avoid_when: high-risk approval is missing.
+    fallback: "ALLOW"
+
+  - id: tool_valve_denied
+    glyph: "⊣"
+    family: compound
+    meaning: tool path is closed or denied.
+    preferred_surfaces: [tui, report, runtime_pack]
+    avoid_when: tool is allowed with warnings.
+    fallback: "DENY"
+
+  - id: scoped_write
+    glyph: "⊙"
+    family: compound
+    meaning: write permission is scoped and inspected.
+    preferred_surfaces: [report, runtime_pack]
+    avoid_when: write scope is broad.
+    fallback: "SCOPED"
+
+  - id: audit_required_mark
+    glyph: "▤"
+    family: compound
+    meaning: action requires or produced audit evidence.
+    preferred_surfaces: [report, runtime_pack]
+    avoid_when: audit is optional.
+    fallback: "AUDIT"
+
+  - id: memory_cell
+    glyph: "⊕"
+    family: compound
+    meaning: classified memory unit with recall and promotion boundary.
+    preferred_surfaces: [graph, report, runtime_pack]
+    avoid_when: context is unclassified.
+    fallback: "MEM"
+
+  - id: promotion_route
+    glyph: "⇢"
+    family: compound
+    meaning: candidate promotion path, not yet law.
+    preferred_surfaces: [graph, report]
+    avoid_when: promotion is already complete.
+    fallback: "PROMOTE?"
+
+  - id: stale_signal
+    glyph: "◌"
+    family: compound
+    meaning: stale, aging, or needs refresh.
+    preferred_surfaces: [graph, report]
+    avoid_when: state is missing entirely.
+    fallback: "STALE"
+
+  - id: map_anchor
+    glyph: "⬥"
+    family: cartography
+    meaning: stable spatial anchor for a system, pack, or cluster.
+    preferred_surfaces: [graph]
+    avoid_when: the node is transient.
+    fallback: "#"
+
+  - id: map_orbit
+    glyph: "○"
+    family: cartography
+    meaning: orbit, boundary ring, or related cluster around an anchor.
+    preferred_surfaces: [graph]
+    avoid_when: relationship is linear.
+    fallback: "()"
+
+  - id: map_corridor
+    glyph: "──"
+    family: cartography
+    meaning: navigable corridor between anchors or surfaces.
+    preferred_surfaces: [graph, tui]
+    avoid_when: route is blocked.
+    fallback: "--"
+
+  - id: map_region
+    glyph: "░▒▓"
+    family: cartography
+    meaning: region, zone, or density field.
+    preferred_surfaces: [graph, tui]
+    avoid_when: no region boundary exists.
+    fallback: "..."
+
+  - id: depth_band
+    glyph: "▁▂▃▄"
+    family: cartography
+    meaning: depth, layer, or vertical position cue.
+    preferred_surfaces: [graph, tui]
+    avoid_when: surface is flat by design.
+    fallback: "1234"
+
+  - id: coverage_grid
+    glyph: "⡀⡄⡆⡇"
+    family: micrographics
+    meaning: corpus coverage, validation density, or mapped/unmapped area.
+    preferred_surfaces: [graph, tui, report]
+    avoid_when: coverage was not measured.
+    fallback: "...."
+
+  - id: loose_generation
+    glyph: "◇"
+    family: seal
+    meaning: generated or drafted, but not admitted.
+    preferred_surfaces: [report, tui, graph]
+    avoid_when: validation has admitted the artifact.
+    fallback: "DRAFT"
+
+  - id: validated_seal
+    glyph: "⊨"
+    family: seal
+    meaning: validation satisfied a rule or gate.
+    preferred_surfaces: [report, tui]
+    avoid_when: validation did not run.
+    fallback: "VALID"
+
+  - id: admitted_seal
+    glyph: "◆"
+    family: seal
+    meaning: artifact admitted by validation.
+    preferred_surfaces: [report, tui, graph]
+    avoid_when: artifact is only generated.
+    fallback: "ADMITTED"
+
+  - id: rejected_seal
+    glyph: "⊬"
+    family: seal
+    meaning: artifact rejected by validation.
+    preferred_surfaces: [report, tui, graph]
+    avoid_when: artifact is merely stale.
+    fallback: "REJECTED"
+
+  - id: stale_seal
+    glyph: "◌"
+    family: seal
+    meaning: proof exists but needs refresh.
+    preferred_surfaces: [report, tui, graph]
+    avoid_when: no proof exists.
+    fallback: "STALE"
+
+  - id: superseded_seal
+    glyph: "⊣"
+    family: seal
+    meaning: artifact was replaced by newer admitted structure.
+    preferred_surfaces: [report, graph]
+    avoid_when: artifact remains current.
+    fallback: "SUPERSEDED"
+
+  - id: pulse_motion
+    frames: ["○", "◌", "●", "◌"]
+    family: motion
+    meaning: alive, heartbeat, or active watcher.
+    preferred_surfaces: [tui, graph]
+    reduced_motion: "●"
+    avoid_when: state is not live.
+
+  - id: compile_motion
+    frames: ["◇", "◈", "◆", "◈"]
+    family: motion
+    meaning: transformation or compilation.
+    preferred_surfaces: [tui]
+    reduced_motion: "◈"
+    avoid_when: no compile action is running.
+
+  - id: scan_motion
+    frames: ["◐", "◓", "◑", "◒"]
+    family: motion
+    meaning: search, scan, indexing, or probe.
+    preferred_surfaces: [tui, graph]
+    reduced_motion: "◐"
+    avoid_when: source is already classified.
+
+  - id: gate_motion
+    frames: ["⊙", "⊢", "⊨", "◆"]
+    family: motion
+    meaning: active validation and admission.
+    preferred_surfaces: [tui]
+    reduced_motion: "⊢"
+    avoid_when: validation result is already final.
+
+rejected_artifacts:
+  - id: decorative_brand_on_every_line
+    example: "◈ every log line"
+    reason: makes identity louder than state.
+
+  - id: generic_checkmark_success
+    example: "✓ success"
+    reason: too generic; prefer admitted/sealed language when validation matters.
+
+  - id: emoji_status
+    example: "✅ 🚀 🔥"
+    reason: inconsistent terminal rendering and wrong tone.
+
+  - id: neon_gradient_status
+    example: "blue-purple-green glow stack"
+    reason: reads as generic AI dashboard, not instrument surface.
+
+  - id: all_caps_status_spam
+    example: "RUNNING RUNNING RUNNING"
+    reason: noisy; state should be compact and local.
+
+  - id: fake_splash_claim
+    example: "9,545 tests passing"
+    reason: claims require live evidence.
+
+  - id: playful_spinner_verbs
+    example: "crystallizing forever"
+    reason: weakens operational seriousness when overused.
+
+  - id: dense_box_dashboard
+    example: "every section inside a bordered card"
+    reason: turns map into dashboard chrome.
+
+  - id: rainbow_semantics
+    example: "one bright color per category"
+    reason: category color should not outrank proof state.
+
+  - id: animated_everything
+    example: "all edges pulsing at once"
+    reason: motion must guide attention, not create noise.
+
+  - id: sci_fi_labels
+    example: "quantum core, neural nexus"
+    reason: fake sophistication; use real system terms.
+
+  - id: soft_marketing_cards
+    example: "hero card, feature card, value card"
+    reason: product-landing grammar does not fit the workbench.
+
+  - id: ungrounded_revenue_panel
+    example: "$47.20 today"
+    reason: revenue marks require real pack-declared state and evidence.
+
+  - id: ambiguous_star_family
+    example: "✦ ✧ ✶ ✺"
+    reason: too decorative and overlaps with generic assistant branding.
+
+  - id: motion_without_fallback
+    example: "spinner has frames but no static equivalent"
+    reason: reduced-motion and static reports need a stable mark.
