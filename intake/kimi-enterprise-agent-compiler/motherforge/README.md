@@ -414,4 +414,6 @@ See [docs/engine-adapters.md](docs/engine-adapters.md) for adapter-specific deta
 
 ## License
 
-MIT OR Apache-2.0
+This imported candidate package follows the repository root license.
+
+It is not separately admitted or published as an open-source crate.
