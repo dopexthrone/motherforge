@@ -4,11 +4,12 @@ version = "0.1.0"
 edition = "2021"
 authors = ["MotherForge Contributors"]
 description = "Local-first agent-system compiler for enterprise-grade agent packs"
-license = "MIT OR Apache-2.0"
-repository = "https://github.com/alexrozex/motherforge"
+license-file = "LICENSE"
+repository = "https://github.com/dopexthrone/motherforge"
 keywords = ["agent", "compiler", "ai", "cli", "mcp"]
 categories = ["command-line-utilities", "development-tools"]
 rust-version = "1.75"
+publish = false
 
 [[bin]]
 name = "motherforge"
